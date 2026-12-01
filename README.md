@@ -4,9 +4,9 @@ Repositório de estudos práticos de Angular. Cada aula acrescenta conceitos ao
 workspace [minha-aplicacao-angular](./minha-aplicacao-angular/), feito com
 componentes standalone do Angular.
 
-Até a Aula 3, a aplicação apresenta diretivas e listas, ligação entre os dados e
-a interface, formulários e pipes para formatar valores. O exercício do painel
-administrativo também demonstra como combinar uma lista tipada com pipes.
+Até a Aula 4, a aplicação apresenta componentes, diretivas, data binding, pipes
+e navegação entre páginas. O painel administrativo reúne exercícios de listas
+tipadas e formatação de dados.
 
 ## Executar o projeto
 
@@ -47,10 +47,12 @@ src/main.ts
     │ bootstrapApplication(App, appConfig)
     ▼
 App (src/app/app.ts)
-    │ importa os componentes usados na tela
+    │ disponibiliza navegação e rotas
     ├── template: src/app/app.html
-    ├── <app-aula3> ──► aula3.ts + aula3.html + aula3.css
-    └── <app-painel-adm> ──► painel-adm.ts + painel-adm.html + painel-adm.css
+    └── RouterOutlet ──► componente selecionado em app.routes.ts
+           ├── /produtos ──► Aula3
+           ├── /produto/:id ──► ProdutoDetalhe
+           └── /painel-adm ──► PainelAdm
 ```
 
 Um **componente** é uma parte reutilizável da interface. Neste projeto, cada
@@ -60,9 +62,8 @@ componente liga três responsabilidades:
 - `*.html`: estrutura e expressões do template Angular;
 - `*.css`: apresentação visual do componente.
 
-O componente raiz importa os componentes standalone que aparecem em seu
-template. Essa ligação explícita permite ao Angular verificar os elementos e
-diretivas usados na página.
+O componente raiz importa o `RouterOutlet` e `RouterLink`. As rotas carregam os
+componentes standalone sob demanda conforme o caminho acessado.
 
 ## Conteúdo estudado
 
@@ -209,30 +210,40 @@ projeto-angular-step/
             ├── app.html               # template principal
             ├── aula2/                 # @if, @for, @switch e ngClass
             ├── aula3/                 # binding, ngModel e pipes
-            └── painel-adm/             # lista de usuários e salários
+            ├── painel-adm/            # lista de usuários e salários
+            └── produto-detalhe/       # leitura de parâmetro da rota
 ```
+
+## Aula 4 — Navegação
+
+O `app.routes.ts` define as páginas de produtos, detalhes e painel
+administrativo. O `RouterOutlet` renderiza a rota atual, `RouterLink` navega
+sem recarregar a página e o componente de detalhes lê o parâmetro `id` da URL.
 
 ## Branches das aulas
 
-Use uma branch por aula para manter o histórico organizado. Confira a branch
-atual com `git branch --show-current`. Para criar uma branch baseada na aula
-anterior, estando na branch anterior:
+Cada aula tem uma branch própria, criada a partir da aula anterior. O histórico
+publicado segue `aula1-angular` → `aula2-diretivas` →
+`aula3-binding-pipes` → `aula4-navegacao`. Confira a atual com
+`git branch --show-current`. Para criar a branch da aula 4:
 
 ```powershell
 git fetch
-git switch -c aula3-binding-pipes
+git switch aula3-binding-pipes
+git switch -c aula4-navegacao
 ```
 
-Depois de conferir as alterações, elas podem ser salvas e enviadas ao remoto:
+Depois de conferir as alterações, salve e envie a branch da aula:
 
 ```powershell
 git add .
-git commit -m "aula 3 data binding e pipes"
-git push -u origin aula3-binding-pipes
+git commit -m "aula 4 navegacao"
+git push -u origin aula4-navegacao
 ```
 
 Se a branch já existir no remoto, primeiro atualize as referências com `git
-fetch` e use `git switch aula3-binding-pipes` para mudar para ela.
+fetch` e use `git switch aula4-navegacao` para mudar para ela. A aula 5 parte
+desta branch.
 
 ## Testes e build
 

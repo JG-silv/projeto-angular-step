@@ -1,5 +1,12 @@
 <main>
-  <h1>Aula 3 - Data Binding e Pipes</h1>
-  <app-aula3 />
-  <app-painel-adm />
+  <header>
+    <h1>Aplicação Angular STEP</h1>
+    <nav aria-label="Navegação principal">
+      <a routerLink="/produtos">Produtos</a>
+      <a routerLink="/produto/10">Detalhe do produto 10</a>
+      <a routerLink="/painel-adm">Painel administrativo</a>
+    </nav>
+  </header>
+
+  <router-outlet />
 </main>
