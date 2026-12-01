@@ -1,3 +1,10 @@
 <section>
-  <h2>Painel administrativo</h2>
+  <h2>Lista de usuários</h2>
+  <ul>
+    @for (usuario of usuarios; track usuario.id) {
+      <li><strong>{{ usuario.nome }}</strong> - {{ usuario.email }}</li>
+    } @empty {
+      <li>Nenhum usuário encontrado</li>
+    }
+  </ul>
 </section>
