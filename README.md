@@ -4,9 +4,9 @@ Repositório de estudos práticos de Angular. Cada aula acrescenta conceitos ao
 workspace [minha-aplicacao-angular](./minha-aplicacao-angular/), feito com
 componentes standalone do Angular.
 
-Até a Aula 4, a aplicação apresenta componentes, diretivas, data binding, pipes
-e navegação entre páginas. O painel administrativo reúne exercícios de listas
-tipadas e formatação de dados.
+Até a Aula 5, a aplicação apresenta componentes, diretivas, data binding, pipes,
+navegação e consumo de API por serviço. O painel administrativo reúne
+exercícios de listas tipadas e formatação de dados.
 
 ## Executar o projeto
 
@@ -206,12 +206,13 @@ projeto-angular-step/
     └── src/
         ├── main.ts
         └── app/
-            ├── app.ts                 # componente raiz e imports
+            ├── app.ts                 # componente raiz e navegação
             ├── app.html               # template principal
             ├── aula2/                 # @if, @for, @switch e ngClass
             ├── aula3/                 # binding, ngModel e pipes
             ├── painel-adm/            # lista de usuários e salários
-            └── produto-detalhe/       # leitura de parâmetro da rota
+            ├── produto-detalhe/       # leitura de parâmetro da rota
+            └── services/usuario.ts    # busca usuários da Fake Store API
 ```
 
 ## Aula 4 — Navegação
@@ -220,35 +221,43 @@ O `app.routes.ts` define as páginas de produtos, detalhes e painel
 administrativo. O `RouterOutlet` renderiza a rota atual, `RouterLink` navega
 sem recarregar a página e o componente de detalhes lê o parâmetro `id` da URL.
 
+## Aula 5 — Serviços e consumo de API
+
+O serviço `Usuario` usa `HttpClient` para buscar usuários em
+`https://fakestoreapi.com/users`. `PainelAdm` injeta o serviço, apresenta os
+estados de carregamento e erro e exibe nome, username e e-mail. O
+`provideHttpClient()` é configurado em `app.config.ts`.
+
 ## Branches das aulas
 
 Cada aula tem uma branch própria, criada a partir da aula anterior. O histórico
 publicado segue `aula1-angular` → `aula2-diretivas` →
-`aula3-binding-pipes` → `aula4-navegacao`. Confira a atual com
-`git branch --show-current`. Para criar a branch da aula 4:
+`aula3-binding-pipes` → `aula4-navegacao` →
+`aula5-servicos-di-http-navegacao`. Confira a atual com
+`git branch --show-current`. Para criar a branch da aula 5:
 
 ```powershell
 git fetch
-git switch aula3-binding-pipes
-git switch -c aula4-navegacao
+git switch aula4-navegacao
+git switch -c aula5-servicos-di-http-navegacao
 ```
 
 Depois de conferir as alterações, salve e envie a branch da aula:
 
 ```powershell
 git add .
-git commit -m "aula 4 navegacao"
-git push -u origin aula4-navegacao
+git commit -m "aula 5 servicos di http navegacao"
+git push -u origin aula5-servicos-di-http-navegacao
 ```
 
 Se a branch já existir no remoto, primeiro atualize as referências com `git
-fetch` e use `git switch aula4-navegacao` para mudar para ela. A aula 5 parte
-desta branch.
+fetch` e use `git switch aula5-servicos-di-http-navegacao` para mudar para ela.
 
 ## Testes e build
 
 Os testes exercitam a renderização dos componentes, a atualização do nome
-digitado, a alternância do estado do botão e a exibição dos usuários. Execute:
+digitado, a alternância do estado do botão, a exibição dos usuários e a chamada
+HTTP do serviço. Execute:
 
 ```powershell
 npm test -- --watch=false
