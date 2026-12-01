@@ -1,7 +1,28 @@
 <section>
-  <h2>Lista de usuários</h2>
+  <h2>Usuários da Fake Store API</h2>
+
+  @if (carregandoUsuarios) {
+    <p>Carregando usuários...</p>
+  } @else if (erroUsuarios) {
+    <p>Não foi possível carregar os usuários.</p>
+  } @else {
+    <ul>
+      @for (usuario of usuarios; track usuario.id) {
+        <li>
+          <strong>{{ usuario.name.firstname }} {{ usuario.name.lastname }}</strong>
+          — {{ usuario.username }} — {{ usuario.email }}
+        </li>
+      } @empty {
+        <li>Nenhum usuário encontrado</li>
+      }
+    </ul>
+  }
+</section>
+
+<section>
+  <h2>Exercício de listas e salários</h2>
   <ul>
-    @for (usuario of usuarios; track usuario.id) {
+    @for (usuario of usuariosExercicio; track usuario.id) {
       <li>
         <strong>{{ usuario.nome | uppercase }}</strong> - {{ usuario.email }} -
         Salário: {{ usuario.salario | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}

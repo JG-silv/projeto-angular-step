@@ -1,10 +1,13 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { App } from './app';
+import { routes } from './app.routes';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
+      providers: [provideRouter(routes)],
     }).compileComponents();
   });
 
@@ -14,14 +17,16 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render the lesson and administration components', async () => {
+  it('should render navigation links for the routed pages', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('app-aula3')).toBeTruthy();
-    expect(compiled.querySelector('app-painel-adm')).toBeTruthy();
-    expect(compiled.querySelector('h1')?.textContent).toContain('Aula 3 - Data Binding e Pipes');
-    expect(compiled.textContent).toContain('ALICE');
-    expect(compiled.textContent).toContain('5.000,00');
+    expect(compiled.querySelector('router-outlet')).toBeTruthy();
+    expect(compiled.querySelector('a[href="/produtos"]')?.textContent).toContain(
+      'Produtos',
+    );
+    expect(
+      compiled.querySelector('a[href="/painel-adm"]')?.textContent,
+    ).toContain('Painel administrativo');
   });
 });

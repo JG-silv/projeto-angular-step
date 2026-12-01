@@ -4,9 +4,10 @@ Repositório de estudos práticos de Angular. Cada aula acrescenta conceitos ao
 workspace [minha-aplicacao-angular](./minha-aplicacao-angular/), feito com
 componentes standalone do Angular.
 
-Até a Aula 3, a aplicação apresenta diretivas e listas, ligação entre os dados e
-a interface, formulários e pipes para formatar valores. O exercício do painel
-administrativo também demonstra como combinar uma lista tipada com pipes.
+O workspace reúne as aulas de Angular até Route Guards: diretivas e listas,
+ligação entre dados e interface, formulários, pipes, rotas, autenticação JWT e
+controle de permissões. O painel administrativo também demonstra como combinar
+uma lista tipada com pipes.
 
 ## Executar o projeto
 
@@ -36,8 +37,8 @@ Comandos úteis, executados dentro de `minha-aplicacao-angular`:
 
 O Angular inicia no `src/main.ts`. Esse arquivo chama
 `bootstrapApplication(App, appConfig)`, que monta o componente raiz `App` na
-página. O `App` escolhe os componentes que pode usar e seu template inclui os
-elementos que compõem a tela.
+página. O `App` disponibiliza a navegação e o Router mostra a página
+correspondente à rota atual.
 
 ```text
 index.html
@@ -47,10 +48,13 @@ src/main.ts
     │ bootstrapApplication(App, appConfig)
     ▼
 App (src/app/app.ts)
-    │ importa os componentes usados na tela
+    │ fornece navegação e outlet
     ├── template: src/app/app.html
-    ├── <app-aula3> ──► aula3.ts + aula3.html + aula3.css
-    └── <app-painel-adm> ──► painel-adm.ts + painel-adm.html + painel-adm.css
+    └── RouterOutlet ──► componente selecionado em app.routes.ts
+           ├── /produtos ──► Aula3
+           ├── /produto/:id ──► detalhe (roleGuard)
+           ├── /area-usuario ──► userGuard
+           └── /painel-adm ──► authGuard + adminGuard
 ```
 
 Um **componente** é uma parte reutilizável da interface. Neste projeto, cada
@@ -60,9 +64,8 @@ componente liga três responsabilidades:
 - `*.html`: estrutura e expressões do template Angular;
 - `*.css`: apresentação visual do componente.
 
-O componente raiz importa os componentes standalone que aparecem em seu
-template. Essa ligação explícita permite ao Angular verificar os elementos e
-diretivas usados na página.
+As rotas importam os componentes standalone sob demanda. Os guards funcionais
+decidem se o Angular pode ativar cada rota.
 
 ## Conteúdo estudado
 
@@ -205,12 +208,44 @@ projeto-angular-step/
     └── src/
         ├── main.ts
         └── app/
-            ├── app.ts                 # componente raiz e imports
+            ├── app.ts                 # componente raiz com navegação
             ├── app.html               # template principal
             ├── aula2/                 # @if, @for, @switch e ngClass
             ├── aula3/                 # binding, ngModel e pipes
-            └── painel-adm/             # lista de usuários e salários
+            ├── painel-adm/            # lista de usuários e salários
+            ├── guards/                # autenticação e autorização de rotas
+            ├── services/
+            │   ├── auth.service.ts    # login JWT e perfil atual
+            │   └── usuario.ts         # busca usuários da Fake Store API
+            ├── login/                 # formulário de login DummyJSON
+            ├── produto-detalhe/       # exemplo protegido por isAdmin
+            └── area-usuario/          # exemplo protegido pela role user
 ```
+
+## Aula 5 — Serviços e consumo de API
+
+O serviço `usuario.ts` usa `HttpClient` e `inject()` para buscar a lista de
+usuários em `https://fakestoreapi.com/users`. O componente `PainelAdm` chama
+`listarUsuarios()` durante a inicialização, trata carregamento e erro e exibe
+nome, usuário e e-mail retornados pela API.
+
+## Aula 6 — Route Guards
+
+O guard funcional `authGuard` exige um token no `localStorage`; `adminGuard` e
+`userGuard` consultam o perfil autenticado na DummyJSON e verificam sua role. O
+`roleGuard` implementa o exercício de `isAdmin` para a rota de detalhes do
+produto.
+
+Para testar os guards de API, acesse **Login** e use a conta de exemplo
+`emilys` / `emilyspass`. A rota de usuário exige `role === 'user'`, e o painel
+exige `role === 'admin'`. A rota de produtos continua pública.
+
+O token é salvo como `token` e a flag `isAdmin` é atualizada com a role recebida
+da API. Essa flag serve apenas para demonstrar o guard do exercício: dados no
+`localStorage` podem ser alterados pelo usuário e não substituem autorização no
+servidor. Para simular a condição do exercício diretamente no navegador, use
+`localStorage.setItem('isAdmin', 'true')` ou
+`localStorage.removeItem('isAdmin')` no console do desenvolvedor.
 
 ## Branches das aulas
 

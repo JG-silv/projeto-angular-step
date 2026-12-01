@@ -1,0 +1,35 @@
+<section>
+  <h2>Login</h2>
+  <p>Exemplo de autenticação pela API DummyJSON.</p>
+
+  <form (ngSubmit)="login()">
+    <label for="username">Usuário</label>
+    <input
+      id="username"
+      name="username"
+      [(ngModel)]="username"
+      autocomplete="username"
+      required
+    />
+
+    <label for="password">Senha</label>
+    <input
+      id="password"
+      name="password"
+      type="password"
+      [(ngModel)]="password"
+      autocomplete="current-password"
+      required
+    />
+
+    @if (errorMessage) {
+      <p role="alert">{{ errorMessage }}</p>
+    }
+
+    <button type="submit" [disabled]="isLoading">
+      {{ isLoading ? 'Entrando...' : 'Fazer login' }}
+    </button>
+  </form>
+
+  <p>Conta de teste: emilys / emilyspass</p>
+</section>
