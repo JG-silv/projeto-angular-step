@@ -263,3 +263,38 @@ HTTP do serviço. Execute:
 npm test -- --watch=false
 npm run build
 ```
+
+## Aulas 6–8 — guards, comunicação e formulários
+
+### Aula 6 e 6.1 — autenticação e autorização
+
+`/login` usa o componente `Formulario`, com um formulário template-driven
+(`FormsModule`, `ngForm` e `[(ngModel)]`) para `username` e `password`. O
+serviço `Auth` envia as credenciais para `POST https://dummyjson.com/auth/login`
+e guarda o `accessToken` retornado.
+
+`/painel-adm` exige um token e uma resposta da API indicando `role: "admin"`.
+O guard consulta `GET https://dummyjson.com/auth/me` com
+`Authorization: Bearer <token>` antes de liberar o painel. A rota de detalhe
+do produto também demonstra os guards de autenticação e perfil. Credenciais
+públicas para teste: `emilys` / `emilyspass`.
+
+Os guards no front-end melhoram o fluxo de navegação, mas não substituem a
+autorização no servidor. Uma API de produção deve aplicar as permissões e
+validar o token do lado do servidor.
+
+### Aula 7 — ciclo de vida e comunicação
+
+Abra `/componente-pai`. O pai envia `nomeUsuario` ao filho com `@Input()` e
+recebe um evento `@Output()`. O filho demonstra `ngOnChanges`; o pai demonstra
+`ngOnInit` e `ngOnDestroy` no console do navegador.
+
+### Aula 8 — formulários
+
+`/cadastro` demonstra Reactive Forms com `FormGroup`, `FormControl` e
+validadores para nome, email e senha. O formulário de login continua sendo
+template-driven conforme o exercício da aula, para praticar `ngModel` junto
+com as aulas 6 e 6.1.
+
+O arquivo [TRABALHO-EXEMPLO.txt](./TRABALHO-EXEMPLO.txt) contém o resumo das
+aulas e roteiro de estudo.

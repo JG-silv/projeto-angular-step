@@ -1,0 +1,24 @@
+.cadastro {
+  display: grid;
+  gap: 1rem;
+  max-width: 25rem;
+}
+
+form {
+  display: grid;
+  gap: 0.5rem;
+}
+
+input,
+button {
+  padding: 0.6rem;
+}
+
+button {
+  cursor: pointer;
+}
+
+.erro {
+  color: #b42318;
+  margin: 0;
+}

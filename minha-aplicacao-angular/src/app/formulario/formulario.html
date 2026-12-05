@@ -1,0 +1,44 @@
+<section class="login">
+  <h2>Login</h2>
+  <p>Entre usando sua conta da DummyJSON.</p>
+
+  <form #loginForm="ngForm" (ngSubmit)="entrar(loginForm)">
+    <label for="username">Username</label>
+    <input
+      id="username"
+      name="username"
+      type="text"
+      autocomplete="username"
+      [(ngModel)]="username"
+      required
+      #usernameField="ngModel"
+    />
+    @if (usernameField.invalid && (usernameField.touched || loginForm.submitted)) {
+      <p class="field-error">Informe seu username.</p>
+    }
+
+    <label for="password">Password</label>
+    <input
+      id="password"
+      name="password"
+      type="password"
+      autocomplete="current-password"
+      [(ngModel)]="password"
+      required
+      #passwordField="ngModel"
+    />
+    @if (passwordField.invalid && (passwordField.touched || loginForm.submitted)) {
+      <p class="field-error">Informe sua password.</p>
+    }
+
+    <button type="submit" [disabled]="carregando">
+      {{ carregando ? 'Entrando...' : 'Entrar' }}
+    </button>
+  </form>
+
+  @if (erro) {
+    <p class="error" role="alert">{{ erro }}</p>
+  }
+
+  <p class="credentials">Credenciais de teste: <code>emilys</code> / <code>emilyspass</code></p>
+</section>
