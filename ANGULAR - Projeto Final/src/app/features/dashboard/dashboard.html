@@ -1,0 +1,80 @@
+<section class="page">
+  <div class="page-header">
+    <div>
+      <h1>Visão geral do estoque</h1>
+      <p>Acompanhe quantidade, valor total e itens que precisam de reposição.</p>
+    </div>
+    <a class="btn btn-primary" routerLink="/produtos">Gerenciar produtos</a>
+  </div>
+
+  <div class="grid grid-kpis">
+    <div class="card kpi">
+      <span class="muted small">Produtos cadastrados</span>
+      <strong>{{ resumo().totalProdutos }}</strong>
+      <span class="muted small">{{ resumo().categorias.length }} categorias</span>
+    </div>
+    <div class="card kpi">
+      <span class="muted small">Unidades em estoque</span>
+      <strong>{{ resumo().itensEmEstoque }}</strong>
+      <span class="muted small">Soma das quantidades</span>
+    </div>
+    <div class="card kpi">
+      <span class="muted small">Valor total</span>
+      <strong>{{ resumo().valorTotal | currency:'BRL' }}</strong>
+      <span class="muted small">Quantidade × preço</span>
+    </div>
+    <div class="card kpi">
+      <span class="muted small">Atenção / reposição</span>
+      <strong [ngClass]="resumo().itensCriticos ? 'alert' : ''">{{ resumo().itensCriticos }}</strong>
+      <span class="muted small">Estoque baixo ou zerado</span>
+    </div>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <h2>Distribuição por categoria</h2>
+      @for (categoria of resumo().categorias; track categoria.nome) {
+        <div class="chart-row">
+          <div class="chart-label">
+            <span>{{ categoria.nome }}</span>
+            <span class="muted small">{{ categoria.quantidade }} produto(s)</span>
+          </div>
+          <div class="bar-track">
+            <div
+              class="bar-fill"
+              [style.width.%]="(categoria.quantidade / maiorCategoria) * 100"
+            ></div>
+          </div>
+        </div>
+      } @empty {
+        <p class="muted">Nenhum produto cadastrado.</p>
+      }
+    </div>
+
+    <div class="card">
+      <h2>Itens que precisam de reposição</h2>
+      @if (criticos.length) {
+        <ul class="critical-list">
+          @for (produto of criticos; track produto.id) {
+            <li>
+              <div>
+                <a [routerLink]="['/produto', produto.id]">{{ produto.nome }}</a>
+                <p class="muted small">
+                  {{ produto.quantidade }} un. · mínimo {{ produto.estoqueMinimo }}
+                </p>
+              </div>
+              <span
+                class="badge"
+                [ngClass]="produto.quantidade === 0 ? 'badge-error' : 'badge-warn'"
+              >
+                {{ produto.quantidade === 0 ? 'Zerado' : 'Baixo' }}
+              </span>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="muted">Todos os produtos estão acima do estoque mínimo.</p>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,36 @@
+<div class="shell">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" routerLink="/dashboard">
+        <span class="brand-mark">CE</span>
+        <span>Controle de Estoque</span>
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+        <a routerLink="/produtos" routerLinkActive="active">Produtos</a>
+        @if (auth.logado() && auth.admin()) {
+          <a routerLink="/painel-adm" routerLinkActive="active">Painel ADM</a>
+        }
+      </nav>
+
+      <div class="session">
+        @if (auth.logado()) {
+          <span class="badge badge-info">{{ auth.admin() ? 'Admin' : 'Usuário' }}</span>
+          <button type="button" class="btn btn-secondary" (click)="sair()">Sair</button>
+        } @else {
+          <a class="btn btn-primary" routerLink="/login">Entrar</a>
+        }
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <router-outlet />
+  </main>
+
+  <footer class="footer">
+    <span>Angular STEP · Projeto Final</span>
+    <span>Standalone components · Signals · RxJS · Route Guards</span>
+  </footer>
+</div>

@@ -1,0 +1,58 @@
+<section class="login-page">
+  <div class="card panel">
+    <h1>Entrar</h1>
+    <p class="muted">
+      Acesse o painel administrativo. Use <code>admin</code> como usuário para
+      receber a flag <code>isAdmin = true</code>.
+    </p>
+
+    <form #loginForm="ngForm" (ngSubmit)="entrar(loginForm)">
+      <label>
+        Usuário
+        <input
+          name="usuario"
+          [(ngModel)]="usuario"
+          required
+          autocomplete="username"
+          #usuarioField="ngModel"
+        />
+        @if (usuarioField.invalid && (usuarioField.touched || loginForm.submitted)) {
+          <span class="error-text">Informe o usuário.</span>
+        }
+      </label>
+      <label>
+        Senha
+        <input
+          name="senha"
+          type="password"
+          [(ngModel)]="senha"
+          required
+          autocomplete="current-password"
+          #senhaField="ngModel"
+        />
+        @if (senhaField.invalid && (senhaField.touched || loginForm.submitted)) {
+          <span class="error-text">Informe a senha.</span>
+        }
+      </label>
+      <button type="submit" class="btn btn-primary">Entrar</button>
+    </form>
+
+    @if (erro) {
+      <p class="error-text" role="alert">{{ erro }}</p>
+    }
+
+    <div class="simulacao">
+      <p class="small muted">Simulação rápida (grava token e isAdmin no localStorage):</p>
+      <div class="actions">
+        <button type="button" class="btn btn-secondary" (click)="simular(true)">
+          Simular admin
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="simular(false)">
+          Simular usuário comum
+        </button>
+      </div>
+    </div>
+
+    <a routerLink="/produtos">Voltar sem entrar</a>
+  </div>
+</section>

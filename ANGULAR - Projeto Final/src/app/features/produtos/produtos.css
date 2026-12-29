@@ -1,0 +1,9 @@
+.toolbar label {
+  min-width: 12rem;
+}
+
+.success-message {
+  color: var(--success);
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+}

@@ -1,0 +1,27 @@
+<article class="card product-card">
+  <div class="top">
+    <span class="category">{{ produto.categoria }}</span>
+    <span class="badge" [ngClass]="'badge-' + status">{{ rotuloStatus }}</span>
+  </div>
+
+  <h3>
+    <a [routerLink]="['/produto', produto.id]">{{ produto.nome }}</a>
+  </h3>
+  <p class="muted small description">{{ produto.descricao }}</p>
+
+  <div class="metrics">
+    <div>
+      <span class="muted small">Preço</span>
+      <strong>{{ produto.preco | currency:'BRL' }}</strong>
+    </div>
+    <div>
+      <span class="muted small">Quantidade</span>
+      <strong>{{ produto.quantidade }} un.</strong>
+    </div>
+  </div>
+
+  <div class="actions">
+    <a class="btn btn-secondary" [routerLink]="['/produto', produto.id]">Detalhes</a>
+    <button type="button" class="btn btn-danger" (click)="excluir()">Excluir</button>
+  </div>
+</article>

@@ -1,0 +1,57 @@
+<section class="page">
+  <div class="page-header">
+    <div>
+      <h1>Painel administrativo</h1>
+      <p>Rota protegida por <code>authGuard</code> e <code>roleGuard</code>.</p>
+    </div>
+    <button type="button" class="btn btn-secondary" (click)="restaurarDados()">
+      Restaurar estoque de exemplo
+    </button>
+  </div>
+
+  @if (mensagem()) {
+    <p class="card ok" role="status">{{ mensagem() }}</p>
+  }
+
+  <div class="card">
+    <div class="table-header">
+      <h2>Usuários da Fake Store API</h2>
+      <button type="button" class="btn btn-secondary" (click)="carregarUsuarios()">
+        Recarregar
+      </button>
+    </div>
+
+    @if (carregando()) {
+      <p class="muted">Carregando usuários...</p>
+    } @else if (erro()) {
+      <p class="error-text">Não foi possível carregar os usuários.</p>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Username</th>
+              <th>E-mail</th>
+              <th>Telefone</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (usuario of usuarios(); track usuario.id) {
+              <tr>
+                <td>{{ usuario.name.firstname }} {{ usuario.name.lastname }}</td>
+                <td>{{ usuario.username }}</td>
+                <td>{{ usuario.email }}</td>
+                <td>{{ usuario.phone }}</td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="4" class="muted">Nenhum usuário encontrado.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</section>

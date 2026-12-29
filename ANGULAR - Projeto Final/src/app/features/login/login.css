@@ -1,0 +1,29 @@
+.login-page {
+  display: grid;
+  place-items: center;
+  min-height: 60vh;
+}
+
+.panel {
+  display: grid;
+  gap: 1rem;
+  width: min(100%, 26rem);
+}
+
+.panel h1 {
+  margin: 0;
+}
+
+.simulacao {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}

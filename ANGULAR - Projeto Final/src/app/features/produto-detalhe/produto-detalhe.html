@@ -1,0 +1,59 @@
+<section class="page">
+  <a routerLink="/produtos">← Voltar para produtos</a>
+
+  @if (produto(); as p) {
+    <div class="page-header">
+      <div>
+        <h1>{{ p.nome }}</h1>
+        <p>{{ p.categoria }} · Código #{{ p.id }}</p>
+      </div>
+      @if (status) {
+        <span class="badge" [ngClass]="'badge-' + status">
+          {{ status === 'error' ? 'Sem estoque' : status === 'warn' ? 'Estoque baixo' : 'Disponível' }}
+        </span>
+      }
+    </div>
+
+    <div class="card">
+      <p>{{ p.descricao }}</p>
+      <p><strong>Preço atual:</strong> {{ p.preco | currency:'BRL' }}</p>
+      <p><strong>Quantidade atual:</strong> {{ p.quantidade }} un.</p>
+    </div>
+
+    <div class="card">
+      <h2>Editar produto</h2>
+      <form [formGroup]="formulario" (ngSubmit)="salvar()">
+        <div class="form-row">
+          <label>
+            Preço (R$)
+            <input formControlName="preco" type="number" step="0.01" />
+          </label>
+          <label>
+            Quantidade
+            <input formControlName="quantidade" type="number" />
+          </label>
+          <label>
+            Estoque mínimo
+            <input formControlName="estoqueMinimo" type="number" />
+          </label>
+        </div>
+        <label>
+          Descrição
+          <textarea formControlName="descricao" rows="3"></textarea>
+        </label>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Salvar alterações</button>
+          <button type="button" class="btn btn-danger" (click)="excluir()">Excluir produto</button>
+        </div>
+      </form>
+      @if (mensagem()) {
+        <p class="saved" role="status">{{ mensagem() }}</p>
+      }
+    </div>
+  } @else {
+    <div class="card">
+      <h2>Produto não encontrado</h2>
+      <p class="muted">O código #{{ id }} não existe no estoque.</p>
+    </div>
+  }
+</section>

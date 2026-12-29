@@ -1,0 +1,53 @@
+.kpi {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.kpi strong {
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+}
+
+.kpi strong.alert {
+  color: var(--danger);
+}
+
+.chart-row {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 0.9rem;
+}
+
+.chart-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.critical-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.critical-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.critical-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.critical-list p {
+  margin: 0.1rem 0 0;
+}

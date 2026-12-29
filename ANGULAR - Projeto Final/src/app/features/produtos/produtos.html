@@ -1,0 +1,91 @@
+<section class="page">
+  <div class="page-header">
+    <div>
+      <h1>Produtos</h1>
+      <p>Busca reativa com RxJS, filtros com Signals e cadastro com Reactive Forms.</p>
+    </div>
+    <button
+      type="button"
+      class="btn btn-secondary"
+      (click)="sincronizarApi()"
+      [disabled]="importando()"
+    >
+      {{ importando() ? 'Sincronizando...' : 'Importar da Fake Store API' }}
+    </button>
+  </div>
+
+  @if (mensagem()) {
+    <p class="card success-message" role="status">{{ mensagem() }}</p>
+  }
+
+  <div class="card toolbar">
+    <label>
+      Buscar produto
+      <input [formControl]="busca" type="search" placeholder="Nome ou descrição..." />
+    </label>
+    <label>
+      Categoria
+      <select [value]="categoria()" (change)="alterarCategoria($event)">
+        <option value="Todas">Todas</option>
+        @for (item of categorias; track item) {
+          <option [value]="item">{{ item }}</option>
+        }
+      </select>
+    </label>
+    <span class="muted small">{{ filtrados().length }} de {{ produtos().length }} produto(s)</span>
+  </div>
+
+  <div class="grid grid-cards">
+    @for (produto of filtrados(); track produto.id) {
+      <app-card-produto [produto]="produto" (remover)="remover($event)" />
+    } @empty {
+      <div class="card">
+        <p class="muted">Nenhum produto corresponde aos filtros.</p>
+      </div>
+    }
+  </div>
+
+  <div class="card">
+    <h2>Novo produto</h2>
+    <form [formGroup]="formulario" (ngSubmit)="adicionar()">
+      <div class="form-row">
+        <label>
+          Nome
+          <input formControlName="nome" placeholder="Ex.: Monitor 24 polegadas" />
+          @if (nome.invalid && nome.touched) {
+            <span class="error-text">Informe pelo menos 3 caracteres.</span>
+          }
+        </label>
+        <label>
+          Categoria
+          <select formControlName="categoria">
+            @for (item of categorias; track item) {
+              <option [value]="item">{{ item }}</option>
+            }
+          </select>
+        </label>
+      </div>
+      <div class="form-row">
+        <label>
+          Preço (R$)
+          <input formControlName="preco" type="number" step="0.01" />
+        </label>
+        <label>
+          Quantidade
+          <input formControlName="quantidade" type="number" />
+        </label>
+        <label>
+          Estoque mínimo
+          <input formControlName="estoqueMinimo" type="number" />
+        </label>
+      </div>
+      <label>
+        Descrição
+        <textarea formControlName="descricao" rows="2"></textarea>
+      </label>
+      <div>
+        <button type="submit" class="btn btn-primary">Cadastrar produto</button>
+      </div>
+    </form>
+  </div>
+</section>
