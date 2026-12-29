@@ -1,0 +1,32 @@
+<section class="busca">
+  <h2>Busca de Produtos com RxJS</h2>
+  <p>
+    O campo usa <code>valueChanges</code>, <code>debounceTime(500)</code>,
+    <code>tap</code> e <code>switchMap</code> para cancelar chamadas antigas e
+    manter apenas a última.
+  </p>
+
+  <label for="campoBusca">Buscar produto pelo título</label>
+  <input
+    id="campoBusca"
+    type="search"
+    [formControl]="campoBusca"
+    placeholder="Ex.: jacket, shirt, watch..."
+  />
+
+  @if (carregando()) {
+    <p class="status">Buscando produtos...</p>
+  }
+
+  <p class="status">{{ resultados().length }} resultado(s) para "{{ termoBuscado() }}"</p>
+
+  <ul>
+    @for (item of resultados(); track item.id) {
+      <li>{{ item.title }} — {{ item.price | currency:'BRL' }}</li>
+    } @empty {
+      <li>Nenhum produto encontrado.</li>
+    }
+  </ul>
+
+  <a routerLink="/produtos">Voltar para produtos</a>
+</section>

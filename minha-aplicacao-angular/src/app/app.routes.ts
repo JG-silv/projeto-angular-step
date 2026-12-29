@@ -22,6 +22,16 @@ export const routes: Routes = [
     loadComponent: () => import('./cadastro/cadastro').then((module) => module.Cadastro),
   },
   {
+    path: 'rxjs-busca',
+    loadComponent: () =>
+      import('./pages/busca-produtos/busca-produtos').then((module) => module.BuscaProdutos),
+  },
+  {
+    path: 'rxjs-filtro-local',
+    loadComponent: () =>
+      import('./pages/busca-local/busca-local').then((module) => module.BuscaLocal),
+  },
+  {
     path: 'componente-pai',
     loadComponent: () =>
       import('./componente-pai/componente-pai').then((module) => module.ComponentePai),

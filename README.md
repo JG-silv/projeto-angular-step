@@ -234,25 +234,26 @@ Cada aula tem uma branch própria, criada a partir da aula anterior. O históric
 publicado segue `aula1-angular` → `aula2-diretivas` →
 `aula3-binding-pipes` → `aula4-navegacao` →
 `aula5-servicos-di-http-navegacao` → `aula6-guards` →
-`aula7-ciclo-vida-comunicacao` → `aula8-formularios`. Confira a atual com
-`git branch --show-current`. Para criar a branch da aula 8:
+`aula7-ciclo-vida-comunicacao` → `aula8-formularios` →
+`aula9-rxjs-operadores`. Confira a atual com `git branch --show-current`.
+Para criar a branch da aula 9:
 
 ```powershell
 git fetch
-git switch aula7-ciclo-vida-comunicacao
-git switch -c aula8-formularios
+git switch aula8-formularios
+git switch -c aula9-rxjs-operadores
 ```
 
 Depois de conferir as alterações, salve e envie a branch da aula:
 
 ```powershell
 git add .
-git commit -m "aula 8 formularios"
-git push -u origin aula8-formularios
+git commit -m "aula 9 rxjs e operadores"
+git push -u origin aula9-rxjs-operadores
 ```
 
 Se a branch já existir no remoto, primeiro atualize as referências com `git
-fetch` e use `git switch aula8-formularios` para mudar para ela.
+fetch` e use `git switch aula9-rxjs-operadores` para mudar para ela.
 
 ## Testes e build
 
@@ -341,3 +342,33 @@ formulario = new FormGroup({
 
 Antes de enviar, `formulario.invalid` e `markAllAsTouched()` exibem os erros
 e impedem o envio de dados inválidos.
+
+## Aula 9 — RxJS e operadores
+
+RxJS trabalha com fluxos assíncronos (Observables). O exercício da rota
+`/rxjs-busca` usa `FormControl.valueChanges` para escutar o campo de busca:
+
+```ts
+this.campoBusca.valueChanges.pipe(
+  debounceTime(500),
+  tap((valor) => console.log('Buscando:', valor)),
+  switchMap((valor) =>
+    this.http.get<Product[]>('https://fakestoreapi.com/products').pipe(
+      map((produtos) => produtos.filter((p) => p.title.includes(valor ?? ''))),
+    ),
+  ),
+).subscribe((produtos) => this.resultados.set(produtos));
+```
+
+- `valueChanges`: emite o valor digitado;
+- `debounceTime(500)`: espera o usuário parar de digitar;
+- `tap`: efeito colateral para debug/loading;
+- `switchMap`: cancela a requisição anterior e mantém só a última;
+- `map`: transforma os dados recebidos.
+
+**Dever de casa** (`/rxjs-filtro-local`): `debounceTime`, `filter` e `map`
+filtram uma lista local de produtos por nome ou categoria, sem HTTP.
+
+Signals e RxJS são complementares: o RxJS controla o fluxo assíncrono e os
+Signals (`signal()`, `.set()`, `resultados()`) guardam o estado exibido no
+template.

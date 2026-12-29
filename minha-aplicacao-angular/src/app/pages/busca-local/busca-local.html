@@ -1,0 +1,35 @@
+<section class="busca">
+  <h2>Dever de Casa — Busca com Filtro Local</h2>
+  <p>
+    Lista local filtrada com <code>debounceTime</code>, <code>filter</code> e
+    <code>map</code>, sem requisição HTTP.
+  </p>
+
+  <label for="campoBuscaLocal">Filtrar por nome ou categoria</label>
+  <input
+    id="campoBuscaLocal"
+    type="search"
+    [formControl]="campoBusca"
+    placeholder="Ex.: teclado, eletrônicos, escritório..."
+  />
+
+  <p class="status">
+    {{ resultados().length }} de {{ produtos.length }} produto(s)
+    @if (termoBuscado()) {
+      para "{{ termoBuscado() }}"
+    }
+  </p>
+
+  <ul>
+    @for (produto of resultados(); track produto.id) {
+      <li>
+        <strong>{{ produto.nome }}</strong> — {{ produto.categoria }} —
+        {{ produto.preco | currency:'BRL' }}
+      </li>
+    } @empty {
+      <li>Nenhum produto local encontrado.</li>
+    }
+  </ul>
+
+  <a routerLink="/produtos">Voltar para produtos</a>
+</section>
