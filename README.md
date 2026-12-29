@@ -233,25 +233,25 @@ estados de carregamento e erro e exibe nome, username e e-mail. O
 Cada aula tem uma branch própria, criada a partir da aula anterior. O histórico
 publicado segue `aula1-angular` → `aula2-diretivas` →
 `aula3-binding-pipes` → `aula4-navegacao` →
-`aula5-servicos-di-http-navegacao`. Confira a atual com
-`git branch --show-current`. Para criar a branch da aula 5:
+`aula5-servicos-di-http-navegacao` → `aula6-guards`. Confira a atual com
+`git branch --show-current`. Para criar a branch da aula 6:
 
 ```powershell
 git fetch
-git switch aula4-navegacao
-git switch -c aula5-servicos-di-http-navegacao
+git switch aula5-servicos-di-http-navegacao
+git switch -c aula6-guards
 ```
 
 Depois de conferir as alterações, salve e envie a branch da aula:
 
 ```powershell
 git add .
-git commit -m "aula 5 servicos di http navegacao"
-git push -u origin aula5-servicos-di-http-navegacao
+git commit -m "aula 6 guards"
+git push -u origin aula6-guards
 ```
 
 Se a branch já existir no remoto, primeiro atualize as referências com `git
-fetch` e use `git switch aula5-servicos-di-http-navegacao` para mudar para ela.
+fetch` e use `git switch aula6-guards` para mudar para ela.
 
 ## Testes e build
 
@@ -263,3 +263,39 @@ HTTP do serviço. Execute:
 npm test -- --watch=false
 npm run build
 ```
+
+## Aula 6 — Guards e autenticação
+
+Guardiões de rota são funções `CanActivateFn` que decidem se a navegação é
+permitida. No Angular moderno, a injeção de dependência acontece com `inject()`:
+
+```ts
+export const authGuard: CanActivateFn = (_route, state) => {
+  const router = inject(Router);
+
+  if (!localStorage.getItem('token')) {
+    return router.createUrlTree(['/login'], {
+      queryParams: { returnUrl: state.url },
+    });
+  }
+
+  return true;
+};
+```
+
+- `authGuard`: exige `token` no `localStorage` e redireciona para `/login`.
+- `roleGuard` (dever de casa): exige `localStorage.setItem('isAdmin', 'true')`
+  para liberar `/produto/:id`, redirecionando para `/produtos` caso contrário.
+- `adminGuard` (aula 6.1): confirma `role === 'admin'` na API DummyJSON
+  (`GET /auth/me`) antes de liberar `/painel-adm`.
+
+O componente `Formulario` (`/login`) usa formulário template-driven para
+autenticar na DummyJSON e guardar o `accessToken` como `token`. A página também
+tem botões de simulação para testar `token` e `isAdmin` pelo `localStorage`
+sem depender da API. Credenciais públicas de teste: `emilys` / `emilyspass`.
+
+Guards no front-end melhoram a experiência de navegação, mas a autorização
+real precisa ser validada no servidor.
+
+[TRABALHO-EXEMPLO.txt](./TRABALHO-EXEMPLO.txt) reúne o resumo das aulas 1 a 8
+e o roteiro de estudo.

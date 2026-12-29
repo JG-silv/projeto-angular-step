@@ -1,0 +1,42 @@
+.login {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 24rem;
+}
+
+form {
+  display: grid;
+  gap: 0.5rem;
+}
+
+input,
+button {
+  padding: 0.6rem;
+}
+
+button {
+  cursor: pointer;
+}
+
+.field-error,
+.error {
+  color: #b42318;
+}
+
+.credentials {
+  font-size: 0.9rem;
+}
+
+.simulacao {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  border: 1px dashed #c4c9d4;
+  border-radius: 0.5rem;
+}
+
+.simulacao h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}

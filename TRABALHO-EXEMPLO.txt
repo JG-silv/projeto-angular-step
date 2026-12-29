@@ -1,0 +1,555 @@
+RESUMO DAS AULAS DE ANGULAR — AULAS 1 A 8
+=========================================
+
+MATERIAIS
+---------
+Aula 1: https://professorfabio.site/step/angular/aula1.html
+Aula 2: https://professorfabio.site/step/angular/aula2.html
+Aula 3: https://professorfabio.site/step/angular/aula3.html
+Aula 4: https://professorfabio.site/step/angular/aula4.html
+Aula 5: https://professorfabio.site/step/angular/aula5.html
+Aula 6: https://professorfabio.site/step/angular/aula6.html
+Aula 6.1: https://professorfabio.site/step/angular/aula6.1.html
+Aula 7: https://professorfabio.site/step/angular/aula7.html
+Aula 8: https://professorfabio.site/step/angular/aula8.html
+
+
+AULA 1 — INTRODUCAO AO ANGULAR
+-------------------------------
+
+Angular e um framework usado para criar interfaces web modernas. O projeto
+normalmente tem o formato SPA: uma unica pagina HTML que troca o conteudo sem
+recarregar toda a aplicacao.
+
+Um componente e uma parte da interface. Em Angular, ele possui:
+
+- Classe TypeScript: dados e metodos;
+- Template HTML: elementos exibidos na tela;
+- CSS: visual do componente;
+- Imports: recursos usados pelo componente.
+
+Exemplo de componente:
+
+@Component({
+  selector: 'app-exemplo',
+  imports: [],
+  templateUrl: './exemplo.html',
+  styleUrl: './exemplo.css',
+})
+export class Exemplo {
+  nome = 'Fabio';
+
+  alterarNome(): void {
+    this.nome = 'Angular Dev';
+  }
+}
+
+No HTML:
+
+<h1>{{ nome }}</h1>
+<button (click)="alterarNome()">Alterar</button>
+
+Resumo:
+- {{ nome }} e interpolacao e mostra o valor;
+- (click) e event binding e chama o metodo;
+- app-root e o componente principal;
+- componentes podem ser incluidos dentro de outros componentes.
+
+
+AULA 2 — DIRETIVAS
+------------------
+
+Diretivas permitem que o Angular controle estrutura, estado e estilo do HTML.
+
+@if controla exibicao:
+
+@if (estaLogado) {
+  <p>Usuario autenticado</p>
+} @else {
+  <p>Usuario nao autenticado</p>
+}
+
+@for cria elementos para uma lista:
+
+@for (usuario of usuarios; track usuario.id) {
+  <li>{{ usuario.nome }}</li>
+} @empty {
+  <li>Nenhum usuario encontrado</li>
+}
+
+track usuario.id ajuda o Angular a identificar os itens da lista.
+
+@switch seleciona uma opcao:
+
+@switch (perfil) {
+  @case ('admin') {
+    <p>Administrador</p>
+  }
+  @case ('cliente') {
+    <p>Cliente</p>
+  }
+  @default {
+    <p>Perfil desconhecido</p>
+  }
+}
+
+Diretivas de atributo alteram um elemento que ja existe:
+
+<p [ngClass]="{ logado: estaLogado }">Status</p>
+<p [ngStyle]="{ color: estaLogado ? 'green' : 'red' }">Situacao</p>
+
+Resumo:
+- @if decide se algo sera criado;
+- @for percorre colecoes;
+- @switch escolhe entre varios casos;
+- ngClass modifica classes;
+- ngStyle modifica estilos inline.
+
+
+AULA 3 — DATA BINDING E PIPES
+-----------------------------
+
+Data binding conecta dados do componente ao template.
+
+Interpolacao:
+
+<h1>{{ titulo }}</h1>
+
+Property binding:
+
+<button [disabled]="botaoDesabilitado">Salvar</button>
+
+Event binding:
+
+<button (click)="mostrarMensagem()">Clique aqui</button>
+
+Two-way data binding:
+
+<input [(ngModel)]="nome" name="nome" />
+<p>Nome digitado: {{ nome }}</p>
+
+[(ngModel)] exige FormsModule e sincroniza o campo com a propriedade.
+
+Pipes formatam o valor somente na tela:
+
+{{ nome | uppercase }}
+{{ preco | currency:'BRL' }}
+{{ hoje | date:'dd/MM/yyyy' }}
+
+Resumo:
+- componente -> template: interpolacao ou property binding;
+- template -> componente: event binding;
+- duas direcoes: ngModel;
+- pipe transforma apenas a exibicao.
+
+
+AULA 4 — NAVEGACAO
+------------------
+
+Rotas mostram componentes conforme o caminho da URL.
+
+export const routes: Routes = [
+  {
+    path: 'produto/:id',
+    loadComponent: () =>
+      import('./produto-detalhe/produto-detalhe')
+        .then(m => m.ProdutoDetalhe),
+  },
+];
+
+RouterOutlet cria o local onde o componente da rota sera exibido:
+
+<router-outlet />
+
+RouterLink cria navegacao sem recarregar:
+
+<a routerLink="/produtos">Produtos</a>
+
+Navegacao pelo TypeScript:
+
+this.router.navigate(['/produtos']);
+
+Parametro da rota:
+
+<a [routerLink]="['/produto', 10]">Ver produto 10</a>
+
+Lendo o parametro:
+
+const id = this.route.snapshot.paramMap.get('id');
+
+Outras formas de transferir dados:
+- parametros de rota;
+- query params;
+- navigation state;
+- resolver;
+- services compartilhados.
+
+
+AULA 5 — SERVICOS, INJECAO DE DEPENDENCIA, HTTP E SIGNALS
+---------------------------------------------------------
+
+Servico separa regras reutilizaveis da interface. Ele pode buscar dados,
+compartilhar informacoes e centralizar comunicacao com APIs.
+
+@Injectable({
+  providedIn: 'root',
+})
+export class Produto {
+  private readonly http = inject(HttpClient);
+
+  listarProdutos(): Observable<Product[]> {
+    return this.http.get<Product[]>(
+      'https://fakestoreapi.com/products'
+    );
+  }
+}
+
+O Angular fornece o HttpClient por injecao de dependencia. O componente nao
+precisa criar o objeto com new.
+
+private readonly produtoService = inject(Produto);
+
+Consumindo o Observable:
+
+this.produtoService.listarProdutos().subscribe({
+  next: dados => this.produtos.set(dados),
+  error: erro => console.error(erro),
+});
+
+HttpClient deve ser registrado em app.config.ts:
+
+provideHttpClient()
+
+Signals guardam estado reativo simples:
+
+const carregando = signal(true);
+carregando.set(false);
+console.log(carregando());
+
+No template, sinal chama-se como funcao:
+
+@if (carregando()) {
+  <p>Carregando...</p>
+}
+
+Metodos HTTP principais:
+- GET: buscar;
+- POST: criar;
+- PUT: atualizar inteiro;
+- PATCH: atualizar parte;
+- DELETE: remover.
+
+Observable representa um fluxo assincrono. HttpClient usa Observables.
+
+
+AULA 6 — GUARDIOES DE ROTA
+--------------------------
+
+Route Guards decidem se o usuario pode navegar para uma rota.
+
+No Angular moderno, usa-se funcao:
+
+import { inject } from '@angular/core';
+import { CanActivateFn, Router } from '@angular/router';
+
+export const authGuard: CanActivateFn = () => {
+  const router = inject(Router);
+  const token = localStorage.getItem('token');
+
+  if (!token) {
+    void router.navigate(['/login']);
+    return false;
+  }
+
+  return true;
+};
+
+Aplicacao na rota:
+
+{
+  path: 'painel-adm',
+  loadComponent: () =>
+    import('./painel-adm/painel-adm')
+      .then(m => m.PainelAdm),
+  canActivate: [authGuard],
+}
+
+Tipos de guard:
+- CanActivate protege entrada na rota;
+- CanActivateChild protege rotas filhas;
+- CanDeactivate impede sair da pagina;
+- CanMatch impede que uma rota seja encontrada;
+- Resolve busca dados antes da exibicao.
+
+Guards precisam verificar estado no minimo. Embora localStorage seja util
+para guardar o token, o navegador pode ser alterado pelo usuario. A API deve
+confirmar autenticacao e autorizacao no servidor.
+
+
+AULA 6.1 — AUTENTICACAO JWT E PERMISSOES NA API
+------------------------------------------------
+
+Fluxo recomendado:
+
+1. Usuario envia username e password;
+2. API confirma as credenciais;
+3. API responde com accessToken;
+4. Front-end guarda o token;
+5. Guard verifica se existe token;
+6. Guard chama GET /auth/me;
+7. API valida o JWT;
+8. Front-end verifica a permissao necessaria;
+9. Rota e liberada ou bloqueada.
+
+Login:
+
+this.http.post<AuthResponse>(
+  'https://dummyjson.com/auth/login',
+  { username, password },
+).subscribe(response => {
+  localStorage.setItem('token', response.accessToken);
+});
+
+Busca do usuario autenticado:
+
+this.http.get(
+  'https://dummyjson.com/auth/me',
+  {
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem('token')}`,
+    },
+  },
+);
+
+Guard com chamada da API:
+
+export const authGuard: CanActivateFn = () => {
+  const auth = inject(Auth);
+  const router = inject(Router);
+
+  if (!auth.token) {
+    void router.navigate(['/login']);
+    return false;
+  }
+
+  return auth.getMe().pipe(
+    map(() => true),
+    catchError(() => {
+      void router.navigate(['/login']);
+      return of(false);
+    }),
+  );
+};
+
+Observacao: o valor guardado no localStorage nao prova por si que o token
+continua valido. A chamada autenticada a /auth/me confirma a sessao.
+
+
+AULA 7 — CICLO DE VIDA E COMUNICACAO ENTRE COMPONENTES
+------------------------------------------------------
+
+@Input envia dados do pai para o filho:
+
+export class ComponenteFilho {
+  @Input() nome = '';
+}
+
+<app-componente-filho [nome]="nomeUsuario" />
+
+@Output permite o filho avisar o pai:
+
+export class ComponenteFilho {
+  @Output() mensagemEnviada = new EventEmitter<string>();
+
+  enviarMensagem(): void {
+    this.mensagemEnviada.emit('Mensagem do filho');
+  }
+}
+
+<app-componente-filho
+  (mensagemEnviada)="receberMensagem($event)"
+/>
+
+Hooks do ciclo de vida:
+
+- ngOnChanges: executa quando Input muda;
+- ngOnInit: executa uma vez apos a inicializacao;
+- ngDoCheck: permite verificacao manual;
+- ngAfterViewInit: executa apos a view estar pronta;
+- ngOnDestroy: executa antes da destruicao.
+
+Exemplo:
+
+export class ComponentePai implements OnInit, OnDestroy {
+  ngOnInit(): void {
+    console.log('Componente iniciado');
+  }
+
+  ngOnDestroy(): void {
+    console.log('Componente destruido');
+  }
+}
+
+Outras formas de comunicacao:
+- pai para filho: @Input;
+- filho para pai: @Output;
+- componentes sem relacao: servico compartilhado;
+- paginas diferentes: rotas e parametros.
+
+
+AULA 8 — FORMULARIOS
+--------------------
+
+Template-driven forms
+
+No HTML fica a maior parte da estrutura:
+
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  imports: [FormsModule],
+  templateUrl: './login.html',
+})
+export class Login {
+  username = '';
+  password = '';
+}
+
+<form #formulario="ngForm" (ngSubmit)="entrar(formulario)">
+  <input
+    name="username"
+    [(ngModel)]="username"
+    required
+  />
+
+  <input
+    name="password"
+    type="password"
+    [(ngModel)]="password"
+    required
+  />
+
+  <button type="submit">Entrar</button>
+</form>
+
+Todo campo ngModel dentro de um formulario precisa de name.
+
+Reactive forms
+
+A estrutura fica no TypeScript:
+
+import {
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+
+formulario = new FormGroup({
+  nome: new FormControl('', [
+    Validators.required,
+    Validators.minLength(3),
+  ]),
+  email: new FormControl('', [
+    Validators.required,
+    Validators.email,
+  ]),
+});
+
+No template:
+
+<form [formGroup]="formulario" (ngSubmit)="enviarFormulario()">
+  <input formControlName="nome" />
+  <input formControlName="email" />
+</form>
+
+Validadores comuns:
+- required;
+- email;
+- minLength;
+- maxLength.
+
+Estados importantes:
+- valid/invalid;
+- touched/untouched;
+- dirty/pristine.
+
+if (this.formulario.invalid) {
+  this.formulario.markAllAsTouched();
+  return;
+}
+
+
+TRABALHO QUE VOCE DEVE FAZER SOZINHO
+------------------------------------
+
+Criar um componente chamado Formulario.
+
+Ele deve conter:
+- campo username;
+- campo password;
+- Template-driven form;
+- FormsModule;
+- [(ngModel)] nos dois campos;
+- name nos dois campos;
+- validacao required;
+- metodo chamado ao enviar o formulario.
+
+Enviar os dados para:
+
+POST https://dummyjson.com/auth/login
+
+Body:
+
+{
+  "username": "emilys",
+  "password": "emilyspass"
+}
+
+A resposta retorna um accessToken. Guarde esse token no localStorage.
+
+Criar ou adaptar um authGuard para:
+- verificar se o token existe;
+- redirecionar para login quando nao existir;
+- permitir o acesso quando existir.
+
+Depois consultar:
+
+GET https://dummyjson.com/auth/me
+Authorization: Bearer SEU_ACCESS_TOKEN
+
+A resposta confirma qual usuario autenticado esta associado ao token.
+
+Relembrar junto:
+- Aula 6: Guard moderno com CanActivateFn;
+- Aula 6.1: JWT, API, localStorage e validacao da sessao;
+- Aula 8: Template-driven forms e ngModel.
+
+Regras do trabalho:
+- nao mostrar os dados da senha no console;
+- mostrar carregamento durante a requisicao;
+- mostrar mensagem de erro em credenciais invalidas;
+- impedir envio repetido enquanto o login estiver carregando;
+- testar primeiro sem token;
+- testar com login correto;
+- testar com token removido;
+- testar com token invalido.
+
+Credenciais de exemplo:
+username: emilys
+password: emilyspass
+
+
+COMO ESTUDAR
+------------
+
+1. Leia uma aula por vez.
+2. Escreva as cinco ideias principais sem consultar o texto.
+3. Reproduza um exemplo pequeno no projeto.
+4. Explique o fluxo dos dados em voz alta:
+   HTML -> ngModel -> componente -> service -> API -> token -> guard -> rota.
+5. Faça uma alteracao e observe o que muda.
+6. Espere um dia e reconstrua o exemplo sem copiar.
+7. Repita depois de uma semana.
+8. Ao encontrar erro, identifique primeiro o conceito envolvido:
+   import, binding, rota, Observable, guard ou estado do formulario.
