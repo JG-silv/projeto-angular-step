@@ -1,0 +1,10 @@
+<section>
+  <h2>Comunicação entre componentes</h2>
+  <p>Mensagem recebida do filho: {{ mensagemRecebida || 'Nenhuma mensagem.' }}</p>
+
+  <button type="button" (click)="alterarNome()">Alterar nome enviado ao filho</button>
+
+  <app-componente-filho [nome]="nomeUsuario" (mensagemEnviada)="receberMensagem($event)" />
+
+  <a routerLink="/produtos">Voltar para produtos</a>
+</section>

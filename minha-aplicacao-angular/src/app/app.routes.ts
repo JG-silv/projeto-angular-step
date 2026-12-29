@@ -18,6 +18,11 @@ export const routes: Routes = [
     loadComponent: () => import('./formulario/formulario').then((module) => module.Formulario),
   },
   {
+    path: 'componente-pai',
+    loadComponent: () =>
+      import('./componente-pai/componente-pai').then((module) => module.ComponentePai),
+  },
+  {
     path: 'produto/:id',
     loadComponent: () =>
       import('./produto-detalhe/produto-detalhe').then((module) => module.ProdutoDetalhe),

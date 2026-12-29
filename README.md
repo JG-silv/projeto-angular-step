@@ -233,25 +233,26 @@ estados de carregamento e erro e exibe nome, username e e-mail. O
 Cada aula tem uma branch própria, criada a partir da aula anterior. O histórico
 publicado segue `aula1-angular` → `aula2-diretivas` →
 `aula3-binding-pipes` → `aula4-navegacao` →
-`aula5-servicos-di-http-navegacao` → `aula6-guards`. Confira a atual com
-`git branch --show-current`. Para criar a branch da aula 6:
+`aula5-servicos-di-http-navegacao` → `aula6-guards` →
+`aula7-ciclo-vida-comunicacao`. Confira a atual com
+`git branch --show-current`. Para criar a branch da aula 7:
 
 ```powershell
 git fetch
-git switch aula5-servicos-di-http-navegacao
-git switch -c aula6-guards
+git switch aula6-guards
+git switch -c aula7-ciclo-vida-comunicacao
 ```
 
 Depois de conferir as alterações, salve e envie a branch da aula:
 
 ```powershell
 git add .
-git commit -m "aula 6 guards"
-git push -u origin aula6-guards
+git commit -m "aula 7 ciclo de vida e comunicacao"
+git push -u origin aula7-ciclo-vida-comunicacao
 ```
 
 Se a branch já existir no remoto, primeiro atualize as referências com `git
-fetch` e use `git switch aula6-guards` para mudar para ela.
+fetch` e use `git switch aula7-ciclo-vida-comunicacao` para mudar para ela.
 
 ## Testes e build
 
@@ -299,3 +300,21 @@ real precisa ser validada no servidor.
 
 [TRABALHO-EXEMPLO.txt](./TRABALHO-EXEMPLO.txt) reúne o resumo das aulas 1 a 8
 e o roteiro de estudo.
+
+## Aula 7 — Ciclo de vida e comunicação entre componentes
+
+A rota `/componente-pai` demonstra a hierarquia de componentes:
+
+```text
+ComponentePai (ngOnInit, ngOnDestroy)
+    │ @Input() nomeUsuario
+    ▼
+ComponenteFilho (ngOnChanges)
+    │ @Output() mensagemEnviada
+    ▼
+ComponentePai.receberMensagem()
+```
+
+`@Input()` envia dados do pai para o filho, `@Output()` com `EventEmitter`
+permite que o filho avise o pai, e os hooks `ngOnChanges`, `ngOnInit` e
+`ngOnDestroy` mostram o ciclo de vida no console do navegador.
