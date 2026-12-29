@@ -234,25 +234,25 @@ Cada aula tem uma branch própria, criada a partir da aula anterior. O históric
 publicado segue `aula1-angular` → `aula2-diretivas` →
 `aula3-binding-pipes` → `aula4-navegacao` →
 `aula5-servicos-di-http-navegacao` → `aula6-guards` →
-`aula7-ciclo-vida-comunicacao`. Confira a atual com
-`git branch --show-current`. Para criar a branch da aula 7:
+`aula7-ciclo-vida-comunicacao` → `aula8-formularios`. Confira a atual com
+`git branch --show-current`. Para criar a branch da aula 8:
 
 ```powershell
 git fetch
-git switch aula6-guards
-git switch -c aula7-ciclo-vida-comunicacao
+git switch aula7-ciclo-vida-comunicacao
+git switch -c aula8-formularios
 ```
 
 Depois de conferir as alterações, salve e envie a branch da aula:
 
 ```powershell
 git add .
-git commit -m "aula 7 ciclo de vida e comunicacao"
-git push -u origin aula7-ciclo-vida-comunicacao
+git commit -m "aula 8 formularios"
+git push -u origin aula8-formularios
 ```
 
 Se a branch já existir no remoto, primeiro atualize as referências com `git
-fetch` e use `git switch aula7-ciclo-vida-comunicacao` para mudar para ela.
+fetch` e use `git switch aula8-formularios` para mudar para ela.
 
 ## Testes e build
 
@@ -318,3 +318,26 @@ ComponentePai.receberMensagem()
 `@Input()` envia dados do pai para o filho, `@Output()` com `EventEmitter`
 permite que o filho avise o pai, e os hooks `ngOnChanges`, `ngOnInit` e
 `ngOnDestroy` mostram o ciclo de vida no console do navegador.
+
+## Aula 8 — Formulários
+
+A aplicação usa os dois modelos de formulário do Angular:
+
+- **Template-driven** (`/login`): `FormsModule`, `ngForm`, `[(ngModel)]` e
+  `required`, com `name` em cada campo;
+- **Reactive Forms** (`/cadastro`): `ReactiveFormsModule`, `FormGroup`,
+  `FormControl`, `formControlName` e validadores (`required`, `email`,
+  `minLength`).
+
+No formulário reativo, a estrutura e as regras ficam no TypeScript:
+
+```ts
+formulario = new FormGroup({
+  nome: new FormControl('', [Validators.required, Validators.minLength(3)]),
+  email: new FormControl('', [Validators.required, Validators.email]),
+  senha: new FormControl('', [Validators.required, Validators.minLength(6)]),
+});
+```
+
+Antes de enviar, `formulario.invalid` e `markAllAsTouched()` exibem os erros
+e impedem o envio de dados inválidos.
